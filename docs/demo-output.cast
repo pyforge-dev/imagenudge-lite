@@ -1,0 +1,12 @@
+{"version":2,"width":88,"height":13,"timestamp":0,"env":{"TERM":"xterm-256color","SHELL":"/bin/bash"}}
+[0.0,"o","$ python3 imagenudge_lite.py --demo\n"]
+[0.05,"o","imagenudge-lite 0.1.1: demo (sample data, no Docker, no network)\n"]
+[0.1,"o","\n"]
+[0.15,"o","  UPDATE  gitea        gitea/gitea:1.21.0  newer tag 1.21.3\n"]
+[0.2,"o","  UPDATE  redis-cache  redis:7.2-alpine    new digest for :7.2-alpine (b2b2b2b2b2b2 -> d4d4d4d4d4d4); newer tag 7.4-alpine\n"]
+[0.25,"o","  OK      traefik      traefik:v2.10.4     digest matches :v2.10.4\n"]
+[0.3,"o","  SKIP    my-app       my-app:dev          no registry digest locally (built or loaded locally?)\n"]
+[0.35,"o","\n"]
+[0.4,"o","4 container(s): 2 update(s) available, 1 up to date, 1 skipped, 0 could not be checked.\n"]
+[0.45,"o","Nothing was pulled or restarted. Review the changelog, then update when you choose.\n"]
+[0.5,"o","[exit 1]\n"]

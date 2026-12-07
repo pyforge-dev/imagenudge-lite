@@ -2,7 +2,7 @@
 
 imagenudge-lite helps with a Docker image update checker for a quick "which of my containers are behind?" check on one Docker host: it lists the running containers through the local Docker socket, asks the registry whether each container's tag now points to a different image digest, and whether a newer version tag exists (for example `1.25.1` -> `1.26.0`). It prints a plain-text list and exits `1` when something can be updated, so it fits a cron job. It never pulls, restarts or edits anything. One file, Python 3.9+ standard library only, MIT.
 
-Need compose-file scanning, webhook / ntfy / SMTP email alerts, or JSON output? That is the full [ImageNudge](https://py-forge.com/products/imagenudge-container-update-notifier?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) ($99, one payment).
+Need compose-file scanning, webhook / ntfy / SMTP email alerts, or JSON output? That is the full [ImageNudge](https://py-forge.com/products/imagenudge-container-update-notifier?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) ($99, one payment).
 
 - Optional `pip install`, or just download the one file. No config, no state, no agent to run.
 - Only `GET` requests to the Docker socket (`/containers/json`, `/images/<id>/json`). Registry checks are `HEAD` on the manifest plus the tag list; no image layers are downloaded.
@@ -10,6 +10,27 @@ Need compose-file scanning, webhook / ntfy / SMTP email alerts, or JSON output? 
 - Flags: `--socket`, `--no-tags`, `--demo`, `--timeout`, `--version`. After `pip install`, use `imagenudge-lite` in place of `python3 imagenudge_lite.py`.
 
 ## Demo: check Docker containers for image updates
+
+
+![Real terminal output of imagenudge-lite — offline demo, recorded 7 Dec 2026 (Europe/Rome), exit code 1.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 imagenudge_lite.py --demo
+imagenudge-lite 0.1.1: demo (sample data, no Docker, no network)
+
+  UPDATE  gitea        gitea/gitea:1.21.0  newer tag 1.21.3
+  UPDATE  redis-cache  redis:7.2-alpine    new digest for :7.2-alpine (b2b2b2b2b2b2 -> d4d4d4d4d4d4); newer tag 7.4-alpine
+  OK      traefik      traefik:v2.10.4     digest matches :v2.10.4
+  SKIP    my-app       my-app:dev          no registry digest locally (built or loaded locally?)
+
+4 container(s): 2 update(s) available, 1 up to date, 1 skipped, 0 could not be checked.
+Nothing was pulled or restarted. Review the changelog, then update when you choose.
+```
+
+Exit code `1`.
+
 
 ![Real terminal recording of imagenudge-lite --demo: two containers have a newer image (new digest or newer version tag), one is up to date, one locally built image is skipped; exit code 1.](docs/demo.gif)
 
@@ -82,7 +103,7 @@ Newer tags keep the same style and suffix as the tag you run: `1.25.1` is compar
 
 Scheduling is up to you (cron, a systemd timer). The lite version does not send any alerts.
 
-## imagenudge-lite vs ImageNudge
+## Lite vs Pro
 
 imagenudge-lite checks the running containers on one local Docker socket and prints a plain-text list. That's it.
 
@@ -105,7 +126,7 @@ Lite is not a strict subset: its `0` / `1` / `2` exit codes for cron are not in 
 
 Neither version pulls images, restarts containers, edits files, or reads registry credentials.
 
-Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) ($99, one payment).
+Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) ($99, one payment).
 
 ## Tests
 
