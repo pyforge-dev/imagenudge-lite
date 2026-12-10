@@ -1,6 +1,6 @@
 # imagenudge-lite: Docker image update checker that finds outdated containers, read-only
 
-imagenudge-lite helps with a Docker image update checker for a quick "which of my containers are behind?" check on one Docker host: it lists the running containers through the local Docker socket, asks the registry whether each container's tag now points to a different image digest, and whether a newer version tag exists (for example `1.25.1` -> `1.26.0`). It prints a plain-text list and exits `1` when something can be updated, so it fits a cron job. It never pulls, restarts or edits anything. One file, Python 3.9+ standard library only, MIT.
+imagenudge-lite answers "which of my running containers are behind?" on one Docker host: it lists the running containers through the local Docker socket, asks the registry whether each container's tag now points to a different image digest, and whether a newer version tag exists (for example `1.25.1` -> `1.26.0`). It prints a plain-text list and exits `1` when something can be updated, so it fits a cron job. It never pulls, restarts or edits anything. One file, Python 3.9+ standard library only, MIT.
 
 Need compose-file scanning, webhook / ntfy / SMTP email alerts, or JSON output? That is the full [ImageNudge](https://py-forge.com/products/imagenudge-container-update-notifier?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=imagenudge-lite) ($99, one payment).
 
@@ -48,21 +48,6 @@ Or download the single file (Python 3.9+, stdlib only, no extra packages):
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/pyforge-dev/imagenudge-lite/main/imagenudge_lite.py
 python3 imagenudge_lite.py --help
-```
-
-## See the output first (offline demo)
-
-```bash
-python3 imagenudge_lite.py --demo
-# imagenudge-lite 0.1.0: demo (sample data, no Docker, no network)
-#
-#   UPDATE  gitea        gitea/gitea:1.21.0  newer tag 1.21.3
-#   UPDATE  redis-cache  redis:7.2-alpine    new digest for :7.2-alpine (b2b2b2b2b2b2 -> d4d4d4d4d4d4); newer tag 7.4-alpine
-#   OK      traefik      traefik:v2.10.4     digest matches :v2.10.4
-#   SKIP    my-app       my-app:dev          no registry digest locally (built or loaded locally?)
-#
-# 4 container(s): 2 update(s) available, 1 up to date, 1 skipped, 0 could not be checked.
-# Nothing was pulled or restarted. Review the changelog, then update when you choose.
 ```
 
 ## Check running Docker containers for newer images
